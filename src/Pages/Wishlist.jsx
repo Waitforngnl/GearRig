@@ -2,7 +2,7 @@ import { useWishlist } from "../context/WishlistContext";
 import { Link } from "react-router-dom";
 import { Grid } from "@mui/material";
 import FlashSaleItem from "../components/common/components/FlashSaleItem";
-import { ITEMS } from "../components/common/functions/items";
+import { useProducts } from "../context/ProductsContext";
 import RedTitle from "../components/common/components/RedTitle";
 import WhiteButton from "../components/common/components/WhiteButton";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import { motion } from "framer-motion";
 import i18n from "../components/common/components/LangConfig";
 
 function Wishlist() {
+  const { products } = useProducts();
   const { wishlistItems } = useWishlist();
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [massage, setMassage] = useState("");
@@ -41,13 +42,13 @@ function Wishlist() {
 
   const wishlistTypes = new Set(wishlistItems.map((item) => item.type));
   const getRelatedItems = () => {
-    relatedItems = ITEMS.filter(
+    relatedItems = products.filter(
       (item) =>
         wishlistTypes.has(item.type) &&
         !wishlistItems.some((wish) => wish.id === item.id)
     ).slice(0, 5);
     if (!relatedItems || !relatedItems.length) {
-      relatedItems = ITEMS.filter((item) => item.price > 1000).slice(0, 5);
+      relatedItems = products.slice(0, 5);
     }
     return relatedItems;
   };

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { formatPrice } from "../../data/format";
 
 const CheckoutCartItem = ({ item }) => {
   const [quantity, setQuantity] = useState(item.quantity);
@@ -29,7 +30,7 @@ const CheckoutCartItem = ({ item }) => {
       </div>
       <div className="flex items-center ">
         <p className="text-gray-500">
-          ${item.price}
+          {formatPrice(item.price)}
           {quantity >= 1 ? ` x ${quantity}` : ""}
         </p>
       </div>

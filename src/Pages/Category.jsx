@@ -3,16 +3,16 @@ import { Grid, Typography, Menu, MenuItem, Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import FlashSaleItem from "../components/common/components/FlashSaleItem";
 import i18n from "../components/common/components/LangConfig";
-import { ITEMS } from "../components/common/functions/items";
+import { useProducts } from "../context/ProductsContext";
+import { CATEGORIES } from "../data/products";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ViewAll from "../components/common/components/ViewAll";
 import WhiteButton from "../components/common/components/WhiteButton";
 
 const Category = () => {
+  const { products } = useProducts();
   const [anchorEl, setAnchorEl] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState(
-    i18n.t("categories.technology")
-  );
+  const [selectedCategory, setSelectedCategory] = useState(CATEGORIES[0]);
 
   const handleMenuOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -28,12 +28,12 @@ const Category = () => {
   };
 
   // Filter ITEMS based on the selected category
-  const filteredItems = ITEMS.filter((item) => item.type === selectedCategory);
+  const filteredItems = products.filter((item) => item.type === selectedCategory);
 
   return (
     <div className="container mx-auto mt-40 flex flex-col gap-5">
       <Typography variant="h3" align="center" gutterBottom>
-        {i18n.t("allProducts.byCategory")}
+        {selectedCategory}
       </Typography>
       <div className="flex justify-center mb-4">
         <Button
@@ -50,7 +50,7 @@ const Category = () => {
           startIcon={<ArrowDropDownIcon />}
           onClick={handleMenuOpen}
         >
-          {i18n.t("redButtons.chooseByCategory")}
+          Chọn danh mục
         </Button>
 
         <Menu
@@ -60,13 +60,7 @@ const Category = () => {
           onClose={handleMenuClose}
           className="mt-1 flex items-center justify-center mx-1"
         >
-          {[
-            i18n.t("categories.general"),
-            i18n.t("categories.technology"),
-            i18n.t("categories.gaming"),
-            i18n.t("categories.clothes"),
-            i18n.t("categories.newArrival"),
-          ].map((category) => (
+          {CATEGORIES.map((category) => (
             <MenuItem
               className="w-36"
               key={category}

@@ -14,6 +14,7 @@ import Product from "./Pages/Product";
 import AllProducts from "./Pages/AllProducts";
 import NotFound from "./Pages/NotFound";
 import Category from "./Pages/Category";
+import Compare from "./Pages/Compare";
 
 const routes = [
   {
@@ -32,7 +33,8 @@ const routes = [
       { path: "payment", element: Payment },
       { path: "allProducts", element: AllProducts },
       { path: "category", element: Category },
-      { path: "allProducts/:title", element: Product },
+      { path: "compare", element: Compare },
+      { path: "allProducts/:id", element: Product },
       { path: "*", element: NotFound },
     ],
   },

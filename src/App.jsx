@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { LangProvider } from "./context/LangContext";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
+import { ProductsProvider } from "./context/ProductsContext";
+import { CompareProvider } from "./context/CompareContext";
 // import { SelectedProductProvider } from "./context/SelectedProductContext";
 import i18n from "./components/common/components/LangConfig";
 import routes from "./routes";
@@ -33,8 +35,10 @@ function App() {
       <div dir={i18n.t("dir")} className={`${i18n.t("font")} max-w-[2536px] mx-auto`}>
         <LangProvider>
           {/* <SelectedProductProvider> */}
+          <ProductsProvider>
           <CartProvider>
             <WishlistProvider>
+              <CompareProvider>
               {isLoaded ? (
                 <React.Fragment>
                   <Routes>
@@ -60,8 +64,10 @@ function App() {
               ) : (
                 <Loading />
               )}
+              </CompareProvider>
             </WishlistProvider>
           </CartProvider>
+          </ProductsProvider>
           {/* </SelectedProductProvider> */}
         </LangProvider>
       </div>

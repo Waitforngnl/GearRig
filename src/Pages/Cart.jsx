@@ -1,3 +1,4 @@
+import { formatPrice } from "../data/format";
 import i18n from "../components/common/components/LangConfig";
 /* eslint-disable react/prop-types */
 import { useCart } from "../context/CartContext";
@@ -11,7 +12,10 @@ const Cart = () => {
   const { cartItems } = useCart();
 
   // Calculate subtotal of all cart items
-  const subtotal = cartItems.reduce((acc, item) => acc + item.price, 0);
+  const subtotal = cartItems.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0
+  );
   const total = cartItems.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0
@@ -59,11 +63,11 @@ const Cart = () => {
           <p className="text-xl font-semibold">{i18n.t("cart.cartTotal")}</p>
           <div className="flex justify-between mt-4 border-b">
             <p className="text-xl">{i18n.t("cart.total")}:</p>
-            <p className="text-xl">${subtotal}</p>
+            <p className="text-xl">{formatPrice(subtotal)}</p>
           </div>
           <div className="flex justify-between mt-4 border-b">
             <p className="text-xl">{i18n.t("cart.subtotal")}:</p>
-            <p className="text-xl">${total}</p>
+            <p className="text-xl">{formatPrice(total)}</p>
           </div>
           <div className="flex justify-between mt-4 border-b">
             <p className="text-xl">{i18n.t("cart.shipping")}:</p>

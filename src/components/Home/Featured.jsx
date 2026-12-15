@@ -1,7 +1,8 @@
+/* eslint-disable react/prop-types */
 import RedTitle from "../common/components/RedTitle";
 import i18n from "../common/components/LangConfig";
 import { Link } from "react-router-dom";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 
 const Featured = () => {
   const ShopNow = () => {
@@ -27,17 +28,34 @@ const Featured = () => {
       </button>
     );
   };
-  const playstationItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.18.title")
-  );
-  const womenCollectionsItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.20.title")
-  );
-  const speakersItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.19.title")
-  );
-  const perfumesItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.16.title")
+  const { products } = useProducts();
+  const pick = (id, fallbackIndex) =>
+    products.find((p) => p.id === id) || products[fallbackIndex] || products[0];
+  const big = pick("iphone-15", 0);
+  const wide = pick("samsung-galaxy-s24", 1);
+  const small1 = pick("jbl-boombox-3", 2);
+  const small2 = pick("airpods-pro-2", 3);
+
+  const Tile = ({ item, className, imgClass }) => (
+    <div className={`bg-black rounded relative overflow-hidden text-white ${className}`}>
+      <Link to={`/allProducts/${item.id}`}>
+        <img
+          loading="lazy"
+          src={item.imageSrc}
+          alt={item.title}
+          className={`absolute inset-0 m-auto transition-transform duration-300 hover:scale-105 opacity-50 hover:opacity-100 ${imgClass}`}
+        />
+      </Link>
+      <div className="absolute bottom-0 left-0 right-0 p-5 flex flex-col gap-1 md:gap-2 pointer-events-none">
+        <h2 className="text-lg md:text-2xl font-semibold font-inter">
+          {item.title}
+        </h2>
+        <p className="text-sm line-clamp-2">{item.details}</p>
+        <Link to={`/allProducts/${item.id}`} className="pointer-events-auto">
+          <ShopNow />
+        </Link>
+      </div>
+    </div>
   );
 
   return (
@@ -49,137 +67,12 @@ const Featured = () => {
         </h2>
       </div>
       <div className="flex flex-col xl:flex-row gap-8">
-        <div className="bg-black rounded md:pt-12 md:px-8 md:h-[600px] md:w-[570px]">
-          <div className=" text-white relative flex gap-10  md:mt-10 items-center justify-center flex-col-reverse md:flex-row md:w-[511px] md:h-[511px] sm:h-[500px] h-[380px]">
-            <div className="absolute inset-0 z-0 bg-no-repeat bg-center bg-cover">
-              <Link
-                to={{ pathname: `/allProducts/${playstationItem.title}` }}
-                key={playstationItem.id}
-              >
-                <img
-                  loading="lazy"
-                  className="w-full h-full transition-transform duration-300 transform  hover:-translate-y-4  hover:scale-101 hover:motion-safe:animate-pulse opacity-50 hover:opacity-100"
-                  src={playstationItem.imageSrc}
-                  alt={playstationItem.title}
-                />
-              </Link>
-            </div>
-            <div className="flex transform flex-col gap-1 md:gap-4 mt-auto md:mr-auto  w-[270px] md:mb-8  items-center md:items-start justify-end">
-              <h2 className=" text-center md:text-start text-lg md:text-2xl font-semibold font-inter">
-                {i18n.t("featured.playStation.title")}
-              </h2>
-              <p className=" text-center md:text-start text-sm ">
-                {i18n.t("featured.playStation.description")}
-              </p>
-              <Link
-                to={{ pathname: `/allProducts/${playstationItem.title}` }}
-                key={playstationItem.id}
-              >
-                <ShopNow />
-              </Link>
-            </div>
-          </div>
-        </div>
+        <Tile item={big} className="h-[420px] md:h-[600px] md:w-[570px]" imgClass="max-h-[60%] object-contain" />
         <div className="flex flex-col gap-8">
-          <div className="bg-black rounded h-[284px] md:w-[570px]">
-            <div className="text-white relative flex items-center justify-center flex-col-reverse md:flex-row w-full h-full">
-              <div className="overflow-hidden absolute bg-no-repeat bg-center bg-cover transition-transform duration-300 transform hover:scale-105 p-10">
-                <Link
-                  to={{
-                    pathname: `/allProducts/${womenCollectionsItem.title}`,
-                  }}
-                  key={womenCollectionsItem.id}
-                >
-                  <img
-                    loading="lazy"
-                    className="w-full h-full max-w-[400px] transition-transform duration-300 transform  hover:-translate-y-1 hover:scale-102 hover:motion-safe:animate-pulse object-cover opacity-50 hover:opacity-100"
-                    src={womenCollectionsItem.imageSrc}
-                    alt={womenCollectionsItem.title}
-                  />
-                </Link>
-              </div>
-              <div className="flex transform flex-col gap-1 md:gap-4 mt-auto md:mr-auto md:pl-8 md:pb-4 items-center w-[300px]">
-                <h2 className="text-center md:text-start text-lg md:text-2xl font-semibold font-inter">
-                  {i18n.t("featured.WomenCollections.title")}
-                </h2>
-                <p className="text-center md:text-start text-sm">
-                  {i18n.t("featured.WomenCollections.description")}
-                </p>
-                <Link
-                  to={{
-                    pathname: `/allProducts/${womenCollectionsItem.title}`,
-                  }}
-                  key={womenCollectionsItem.id}
-                >
-                  <ShopNow />
-                </Link>
-              </div>
-            </div>
-          </div>
-
+          <Tile item={wide} className="h-[284px] md:w-[570px]" imgClass="max-h-[55%] object-contain" />
           <div className="flex flex-col md:flex-row gap-8">
-            <div className="bg-black rounded md:px-6  h-[284px] min-[400px]:max-sm:h-[450px] md:w-[270px]">
-              <div className=" text-white relative flex md:gap-10 md:mt-10 items-center justify-center flex-col-reverse md:flex-row w-full h-full md:h-[221px] ">
-                <div className="px-16 py-4 min-[400px]:px-auto sm:p-0 overflow-hidden absolute inset-0 z-0 bg-no-repeat bg-center bg-cover transition-transform duration-300 transform hover:scale-105   ">
-                  <Link
-                    to={{ pathname: `/allProducts/${speakersItem.title}` }}
-                    key={speakersItem.id}
-                  >
-                    <img
-                      loading="lazy"
-                      className="w-full h-full max-w-[400px] transition-transform duration-300 transform  hover:-translate-y-1 hover:scale-102 hover:motion-safe:animate-pulse object-cover opacity-50 hover:opacity-100"
-                      src={speakersItem.imageSrc}
-                      alt={speakersItem.title}
-                    />
-                  </Link>
-                </div>
-                <div className="flex transform flex-col gap-1 md:gap-2 mt-auto md:mr-auto md:pl-4 w-[270px] items-center md:items-start md:justify-end">
-                  <h2 className=" text-center md:text-start text-lg md:text-2xl font-semibold font-inter">
-                    {i18n.t("featured.speakers.title")}
-                  </h2>
-                  <p className=" text-center md:text-start text-sm ">
-                    {i18n.t("featured.speakers.description")}
-                  </p>
-                  <Link
-                    to={{ pathname: `/allProducts/${speakersItem.title}` }}
-                    key={speakersItem.id}
-                  >
-                    <ShopNow />
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <div className="bg-black rounded  md:px-6 h-[284px] min-[400px]:max-sm:h-[450px] md:w-[270px]">
-              <div className=" text-white relative flex md:gap-10 md:mt-10 items-center justify-center flex-col-reverse md:flex-row w-full h-full md:h-[221px] ">
-                <div className="px-16 py-8 min-[400px]:px-auto sm:p-0 overflow-hidden absolute inset-0 z-0 bg-no-repeat bg-center bg-cover transition-transform duration-300 transform hover:scale-105  ">
-                  <Link
-                    to={{ pathname: `/allProducts/${perfumesItem.title}` }}
-                    key={perfumesItem.id}
-                  >
-                    <img
-                      loading="lazy"
-                      className="w-full h-full max-w-[400px] transition-transform duration-300 transform  hover:-translate-y-1 hover:scale-102 hover:motion-safe:animate-pulse object-cover opacity-50 hover:opacity-100"
-                      src={perfumesItem.imageSrc}
-                      alt={perfumesItem.title}
-                    />
-                  </Link>
-                </div>
-                <div className="flex transform flex-col gap-1 md:gap-2 mt-auto md:mr-auto md:pl-4 w-[270px]  items-center md:items-start md:justify-end">
-                  <h2 className=" text-center md:text-start text-lg md:text-2xl font-semibold font-inter">
-                    {i18n.t("featured.perfume.title")}
-                  </h2>
-                  <p className=" text-center md:text-start text-sm ">
-                    {i18n.t("featured.perfume.description")}
-                  </p>
-                  <Link
-                    to={{ pathname: `/allProducts/${perfumesItem.title}` }}
-                    key={perfumesItem.id}
-                  >
-                    <ShopNow />
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <Tile item={small1} className="h-[284px] md:w-[270px]" imgClass="max-h-[50%] object-contain" />
+            <Tile item={small2} className="h-[284px] md:w-[270px]" imgClass="max-h-[50%] object-contain" />
           </div>
         </div>
       </div>

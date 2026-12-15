@@ -6,16 +6,17 @@ import Categories from "../components/Home/Categories";
 import Services from "../components/common/components/Services";
 import AllProducts from "../components/Home/AllProducts";
 import Featured from "../components/Home/Featured";
-import { ITEMS } from "../components/common/functions/items";
+import { useProducts } from "../context/ProductsContext";
 const Home = () => {
+  const { products } = useProducts();
   return (
     <div dir="ltr" className="flex flex-col xl:mx-32 mt-28 gap-3">
       <Row1 />
       <FlashSale />
       <Categories />
-      <BestSelling items={ITEMS} />
+      <BestSelling items={products} />
       <Deal />
-      <AllProducts items={ITEMS} />
+      <AllProducts items={products} />
       <Featured />
       <Services />
     </div>

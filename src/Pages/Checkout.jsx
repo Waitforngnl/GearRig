@@ -7,6 +7,7 @@ import ActiveLastBreadcrumb from "../components/common/components/Link";
 import { auth, firestore } from "../Auth/firebase";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { Link } from "react-router-dom";
+import { formatPrice } from "../data/format";
 
 const Checkout = () => {
   const { cartItems } = useCart();
@@ -191,7 +192,7 @@ const Checkout = () => {
             <div className="flex flex-col gap-4">
               <div className="flex justify-between  border-b">
                 <p className="text-base">{i18n.t("cart.subtotal")}:</p>
-                <p className="text-base">${subtotal}</p>
+                <p className="text-base">{formatPrice(subtotal)}</p>
               </div>
             </div>
             <div className="flex flex-col gap-4">
@@ -203,7 +204,7 @@ const Checkout = () => {
             <div className="flex flex-col gap-4">
               <div className="flex justify-between  border-b">
                 <p className="text-base">{i18n.t("cart.total")}:</p>
-                <p className="text-base">${total}</p>
+                <p className="text-base">{formatPrice(total)}</p>
               </div>
             </div>
             {/* Payment methods */}

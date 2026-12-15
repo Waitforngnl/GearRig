@@ -5,7 +5,7 @@ import Arrows from "../common/components/Arrows";
 import ViewAll from "../common/components/ViewAll";
 import calculateTimeLeft from "../common/functions/calculateTimeLeft";
 import i18n from "../common/components/LangConfig";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 
 // Add 24 hours to the current time to calculate the deadline
 const tomorrow = new Date();
@@ -13,10 +13,11 @@ tomorrow.setHours(tomorrow.getHours() + 24);
 
 
 const FlashSale = () => {
+  const { products } = useProducts();
   const [timeLeft, setTimeLeft] = useState(
     calculateTimeLeft(tomorrow)
   );
-  const saleItems = ITEMS.filter((item) => item.discount !== "");
+  const saleItems = products.filter((item) => item.discount !== "");
 
   useEffect(() => {
     const timer = setTimeout(() => {
