@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Sản phẩm, danh mục, mã giảm giá: ai cũng đọc được, chỉ admin được ghi
+    match /products/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /coupons/{id}    { allow read: if isSignedIn(); allow write: if isAdmin(); }
+
+    // Hồ sơ người dùng: chỉ chủ tài khoản; không được tự nâng quyền thành admin
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == uid
+                    && (!('role' in request.resource.data) || request.resource.data.role == 'customer');
+      allow update: if isSignedIn() && request.auth.uid == uid
+                    && request.resource.data.get('role', 'customer') == resource.data.get('role', 'customer');
+      allow write: if isAdmin();
+    }
+
+    // Đơn hàng (dùng ở bước sau): chủ đơn đọc/tạo, admin quản lý
+    match /orders/{id} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

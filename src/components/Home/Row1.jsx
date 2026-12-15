@@ -1,12 +1,12 @@
 import i18n from "../common/components/LangConfig";
 import { Link } from "react-router-dom";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 import apple from "./apple.png";
 
 const Row1 = () => {
-  const dealItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.17.title")
-  );
+  const { products } = useProducts();
+  const dealItem =
+    products.find((item) => item.id === "iphone-15-pro-max") || products[0];
 
   return (
     <div className="flex flex-row ">
@@ -102,7 +102,7 @@ const Row1 = () => {
         </div>
         <div className=" relative overflow-hidden mt-4 ">
           <div className="transition-transform duration-300 transform hover:translate-y-1 hover:scale-105">
-            <Link to="/allProducts">
+            <Link to={`/allProducts/${dealItem.id}`}>
               <img
                 src={dealItem.imageSrc}
                 alt={dealItem.title}

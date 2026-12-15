@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { styled, alpha } from "@mui/material/styles";
 import IconButton from "@mui/material/IconButton";
 import { Link } from "react-router-dom";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 import { CiSearch } from "react-icons/ci";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
@@ -42,6 +42,7 @@ const Search = styled("div")(({ theme }) => ({
 }));
 
 const SearchAppBar = () => {
+  const { products } = useProducts();
   const [searchText, setSearchText] = useState("");
 
   const handleKeyDown = (event) => {
@@ -57,7 +58,7 @@ const SearchAppBar = () => {
         disableClearable
         disableListWrap
         openOnFocus
-        options={ITEMS.map((item) => item.title)}
+        options={products.map((item) => item.title)}
         value={searchText}
         onChange={(event, newValue) => setSearchText(newValue)}
         renderInput={(params) => (
@@ -70,7 +71,13 @@ const SearchAppBar = () => {
       />
       {searchText && (
         <IconButton aria-label="search" color="inherit">
-          <Link to={`/allProducts/${searchText}`}>
+          <Link
+            to={
+              products.find((p) => p.title === searchText)
+                ? `/allProducts/${products.find((p) => p.title === searchText).id}`
+                : `/allProducts?q=${encodeURIComponent(searchText)}`
+            }
+          >
             <CiSearch className="w-5 h-auto md:w-8 md:h-8" />
           </Link>
         </IconButton>

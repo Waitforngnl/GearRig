@@ -2,20 +2,21 @@ import calculateTimeLeft from "../common/functions/calculateTimeLeft";
 import i18n from "../common/components/LangConfig";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 
 // Add 24 hours to the current time to calculate the deadline
 const tomorrow = new Date();
 tomorrow.setHours(tomorrow.getHours() + 24);
 
 const Deal = () => {
+  const { products } = useProducts();
   const [timeLeft, setTimeLeft] = useState(
     calculateTimeLeft(tomorrow)
   );
 
-  const dealItem = ITEMS.find(
-    (item) => item.title === i18n.t("itemsArray.15.title")
-  );
+  const dealItem =
+    products.find((item) => item.id === "samsung-galaxy-s24-ultra") ||
+    products[0];
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -59,7 +60,7 @@ const Deal = () => {
           </div>
         </div>
         <Link
-          to={{ pathname: `/allProducts/${dealItem.title}` }}
+          to={{ pathname: `/allProducts/${dealItem.id}` }}
           key={dealItem.id}
         >
           <button className="bg-green   mb-8 py-4 px-12 rounded  ease-in-out  duration-300 transform hover:scale-105 hover:-translate-y-1">
@@ -69,7 +70,7 @@ const Deal = () => {
       </div>
       <div className="mt-4">
         <Link
-          to={{ pathname: `/allProducts/${dealItem.title}` }}
+          to={{ pathname: `/allProducts/${dealItem.id}` }}
           key={dealItem.id}
         >
           <img

@@ -3,12 +3,13 @@ import i18n from "../common/components/LangConfig";
 import FlashSaleItem from "../common/components/FlashSaleItem";
 import RedTitle from "../common/components/RedTitle";
 import ViewAll from "../common/components/ViewAll";
-import { ITEMS } from "../common/functions/items";
+import { useProducts } from "../../context/ProductsContext";
 import { Grid } from "@mui/material";
 const RelatedItems = ({ selectedProduct }) => {
-  const relatedItems = ITEMS.filter(
+  const { products } = useProducts();
+  const relatedItems = products.filter(
     (item) =>
-      item.type == selectedProduct.type && item.title !== selectedProduct.title
+      item.type == selectedProduct.type && item.id !== selectedProduct.id
   );
 
   return (

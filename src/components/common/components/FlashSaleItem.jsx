@@ -8,9 +8,25 @@ import { Link } from "react-router-dom";
 import WishlistIcon from "./WishlistIcon";
 import AddToCart from "./AddToCart";
 import RatingComp from "./Rating";
+import { formatPrice, originalPrice } from "../../../data/format";
+import { useCompare } from "../../../context/CompareContext";
 
 const FlashSaleItem = ({ item }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [compareMsg, setCompareMsg] = useState("");
+  const { addToCompare, removeFromCompare, isInCompare } = useCompare();
+  const inCompare = isInCompare(item.id);
+
+  const handleCompare = () => {
+    if (inCompare) {
+      removeFromCompare(item.id);
+      setCompareMsg("");
+      return;
+    }
+    const result = addToCompare(item);
+    setCompareMsg(result.ok ? "" : result.reason);
+    if (!result.ok) setTimeout(() => setCompareMsg(""), 3000);
+  };
 
   useEffect(() => {
     const storedQuantity = JSON.parse(localStorage.getItem("cartItems"))?.find(
@@ -76,7 +92,7 @@ const FlashSaleItem = ({ item }) => {
             {i18n.t("new")}
           </div>
         )}
-        <Link to={{ pathname: `/allProducts/${item.title}` }} key={item.id}>
+        <Link to={{ pathname: `/allProducts/${item.id}` }} key={item.id}>
           <img
             loading="lazy"
             src={item.imageSrc}
@@ -86,14 +102,27 @@ const FlashSaleItem = ({ item }) => {
         </Link>
 
         <WishlistIcon selectedProduct={item} style="absolute top-3 right-3" />
+        <button
+          onClick={handleCompare}
+          className={`absolute top-12 right-3 z-10 text-xs rounded px-2 py-1 border ${
+            inCompare
+              ? "bg-red-500 text-white border-red-500"
+              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
+          }`}
+        >
+          {inCompare ? "Bỏ so sánh" : "So sánh"}
+        </button>
       </div>
       <div className="flex md:items-start items-center flex-col ">
-        <h3 className="text-lg font-base mt-4">{item.title}</h3>
+        <h3 className="text-lg font-base mt-4 max-w-[270px]">{item.title}</h3>
+        {compareMsg && (
+          <p className="text-xs text-red-500 max-w-[270px]">{compareMsg}</p>
+        )}
         <p className="text-red-500  text-sm font-semibold line-clamp-2">
-          ${item.price}
+          {formatPrice(item.price)}
           {item.discount && (
             <span className="ml-2 text-gray-500 text-sm font-semibold line-through">
-              ${item.price + (item.price * item.discount) / 100}
+              {formatPrice(originalPrice(item.price, item.discount))}
             </span>
           )}
         </p>
@@ -115,6 +144,7 @@ const FlashSaleItem = ({ item }) => {
 FlashSaleItem.propTypes = {
   item: PropTypes.shape({
     id: PropTypes.string.isRequired,
+    type: PropTypes.string,
     imageSrc: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
